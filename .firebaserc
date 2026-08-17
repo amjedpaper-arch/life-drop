@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "lifedrop-397ab",
+    "staging": "lifedrop-397ab"
+  },
+  "targets": {},
+  "etags": {}
+}

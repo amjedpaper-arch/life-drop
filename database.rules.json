@@ -1,0 +1,57 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+
+    "users":         { ".indexOn": ["email", "lowerEmail", "userName", "userNameLower", "role", "createdAt"] },
+    "admins":        { ".indexOn": ["userUid", "role"] },
+    "hospitals":     { ".indexOn": ["userUid", "hospitalName", "createdAt"] },
+    "donors":        { ".indexOn": ["userUid", "bloodType", "createdAt"] },
+
+    "bloodRequests": { ".indexOn": ["hospitalId", "bloodType", "status", "createdAt", "reqIdHuman"] },
+    "donations":     { ".indexOn": ["donorUid", "hospitalId", "requestId", "status", "createdAt"] },
+    "notifications": { ".indexOn": ["userUid", "status", "sentAt"] },
+
+    "matches": {
+      "$requestId": { ".indexOn": ["donorUid", "createdAt"] }
+    },
+
+    "responses": {
+      "$requestId": {
+        ".indexOn": ["respondedAt", "status"],
+        "$uid": { ".write": true }
+      }
+    },
+
+    "indexes": {
+      "usersByRole":         { "$role": { "$uid": { ".read": true, ".write": true } } },
+
+      "hospitalsByUser":     { "$uid":  { "$hid": { ".read": true, ".write": true } } },
+
+      "donorsByUser":        { "$uid":  { "$did": { ".read": true, ".write": true } } },
+      "donorsByBlood":       { "$blood":{ "$uid": { ".read": true, ".write": true } } },
+
+      "requestsByHospital":  { "$hid":  { "$rid": { ".read": true, ".write": true } } },
+      "requestsByStatus":    { "$sts":  { "$rid": { ".read": true, ".write": true } } },
+      "requestsByBlood":     { "$bt":   { "$rid": { ".read": true, ".write": true } } },
+
+      "donationsByDonor":    { "$uid":  { "$id":  { ".read": true, ".write": true } } },
+      "donationsByHospital": { "$hid":  { "$id":  { ".read": true, ".write": true } } },
+      "donationsByRequest":  { "$rid":  { "$id":  { ".read": true, ".write": true } } },
+      "donationsByStatus":   { "$sts":  { "$id":  { ".read": true, ".write": true } } },
+
+      "notificationsByUser":   { "$uid":  { "$nid": { ".read": true, ".write": true } } },
+      "notificationsByStatus": { "$sts":  { "$nid": { ".read": true, ".write": true } } }
+    },
+
+    "lookups": {
+      "userByEmail":       { ".read": true, ".write": true },
+      "userByPhone":       { ".read": true, ".write": true },
+      "username":          { ".read": true, ".write": true },
+      "hospitalByPhone":   { ".read": true, ".write": true },
+      "requestByHumanId":  { ".read": true, ".write": true }
+    },
+
+    "stats": { ".read": true }
+  }
+}
